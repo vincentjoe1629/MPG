@@ -1,0 +1,64 @@
+html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MPG Calculator</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; display: flex; justify-content: center; padding-top: 60px; background-color: #eef2f3; }
+        .calculator { background: #ffffff; padding: 35px; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); width: 340px; text-align: center; }
+        
+        
+        .logo { width: 90px; height: auto; margin-bottom: 15px; }
+        
+       
+        input { width: 100%; padding: 14px; margin: 12px 0; border: 2px solid #eee; border-radius: 8px; box-sizing: border-box; font-size: 16px; outline: none; }
+        input:focus { border-color: #007bff; }
+        
+        button { width: 100%; padding: 14px; background-color: #007bff; color: #fff; border: none; border-radius: 8px; cursor: pointer; font-size: 18px; font-weight: 600; margin-top: 10px; }
+        button:hover { background-color: #0056b3; }
+        
+        #displayResult { margin-top: 25px; font-size: 22px; color: #2c3e50; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="calculator">
+   
+    <img src="logo.png" alt="Calculator Logo" class="logo">
+    
+    <h2>Fuel Efficiency</h2>
+    
+    <label for="milesInput">Miles Traveled:</label>
+    <input type="number" id="milesInput" placeholder="Enter total miles">
+
+    <label for="gasInput">Gallons Used:</label>
+    <input type="number" id="gasInput" placeholder="Enter total gallons">
+
+    <button onclick="calcMPG()">Calculate MPG</button>
+
+    <div id="displayResult"></div>
+</div>
+
+<script>
+   
+    function calcMPG() {
+    
+        const miles = parseFloat(document.getElementById('milesInput').value);
+        const gallons = parseFloat(document.getElementById('gasInput').value);
+        const output = document.getElementById('displayResult');
+
+   
+        if (miles > 0 && gallons > 0) {
+            const mpgResult = miles / gallons; 
+            output.innerHTML = mpgResult.toFixed(2) + " MPG";
+        } else {
+            output.innerHTML = "Enter valid numbers";
+            output.style.color = "red";
+        }
+    }
+</script>
+
+</body>
+</html>
